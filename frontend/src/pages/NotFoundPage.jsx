@@ -1,30 +1,67 @@
+
 import { Link } from 'react-router-dom'
+
+import {
+  ChefHat,
+  ArrowLeft,
+  Compass,
+} from 'lucide-react'
 
 function NotFoundPage() {
 
   return (
-    <div className="mx-auto flex min-h-[60vh] max-w-3xl
-      flex-col items-center justify-center px-5 text-center">
+    <div className="page-container flex min-h-[65vh]
+      items-center justify-center py-12">
 
-      <h1 className="text-7xl font-bold text-brand">
-        404
-      </h1>
+      <div className="hero-panel animate-fade-in w-full
+        rounded-[30px] px-6 py-16 text-center sm:py-24">
 
-      <h2 className="mt-4 text-2xl font-bold">
-        Pagina nu a fost găsită
-      </h2>
+        <div className="mx-auto mb-6 flex h-24 w-24
+          items-center justify-center rounded-full
+          bg-white text-brand shadow-soft">
 
-      <p className="mt-3 text-gray-600">
-        Pagina pe care o cauți nu există.
-      </p>
+          <ChefHat size={48} strokeWidth={1.5} />
 
-      <Link
-        to="/"
-        className="mt-6 rounded-lg bg-brand px-6 py-3
-          font-medium text-white"
-      >
-        Înapoi la pagina principală
-      </Link>
+        </div>
+
+        <p className="font-display text-8xl
+          font-bold text-brand sm:text-9xl">
+
+          404
+
+        </p>
+
+        <h1 className="mt-5 font-display text-3xl
+          font-bold text-ink sm:text-4xl">
+
+          Se pare că ne-am rătăcit în bucătărie.
+
+        </h1>
+
+        <p className="mx-auto mt-4 max-w-md
+          text-sm leading-relaxed text-muted">
+
+          Pagina pe care o cauți nu există sau a fost mutată.
+          Dar mai avem o mulțime de rețete de descoperit!
+
+        </p>
+
+        <div className="mt-8 flex flex-wrap
+          justify-center gap-3">
+
+          <Link to="/" className="btn-primary">
+            <ArrowLeft size={17} />
+            Înapoi acasă
+          </Link>
+
+          <Link to="/recipes" className="btn-secondary">
+            <Compass size={17} />
+            Explorează rețete
+          </Link>
+
+        </div>
+
+      </div>
 
     </div>
   )

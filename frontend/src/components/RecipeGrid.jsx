@@ -1,3 +1,4 @@
+
 import RecipeCard from './RecipeCard'
 import StatusMessage from './StatusMessage'
 
@@ -9,15 +10,13 @@ function RecipeGrid({ recipes = [] }) {
 
   return (
     <div className="grid grid-cols-1 gap-6
-      sm:grid-cols-2 lg:grid-cols-3">
+      sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
 
       {recipes.map(recipe => (
-
         <RecipeCard
           key={recipe._id}
           recipe={recipe}
         />
-
       ))}
 
     </div>

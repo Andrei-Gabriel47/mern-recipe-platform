@@ -1,17 +1,21 @@
-const inputClass = `w-full rounded-lg border border-gray-300
-  bg-white px-4 py-3 text-sm text-gray-700
-  focus:border-brand focus:outline-none focus:ring-2
-  focus:ring-brand-light`
+
+import {
+  Search,
+  SlidersHorizontal,
+  RotateCcw,
+  Clock3,
+  ArrowDownWideNarrow,
+  Tag,
+} from 'lucide-react'
 
 function SearchFilters({
   filters,
   tags = [],
   onApply,
-  onReset
+  onReset,
 }) {
 
   const handleSubmit = (event) => {
-
     event.preventDefault()
 
     const formData = new FormData(event.currentTarget)
@@ -20,56 +24,80 @@ function SearchFilters({
       search: String(formData.get('search')).trim(),
       tag: String(formData.get('tag')),
       maxPrepTime: String(formData.get('maxPrepTime')),
-      sort: String(formData.get('sort'))
+      sort: String(formData.get('sort')),
     })
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="mb-8 rounded-2xl border border-gray-200
-        bg-white p-5 shadow-sm"
-    >
+    <form onSubmit={handleSubmit} className="content-panel mb-8">
 
-      <div className="grid grid-cols-1 gap-4
-        sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mb-6 flex items-center gap-3">
 
-        <div>
+        <div className="flex h-11 w-11 items-center
+          justify-center rounded-xl bg-brand-light text-brand">
 
-          <label htmlFor="search" className="mb-2 block
-            text-sm font-medium text-brand">
-            Caută o rețetă
-          </label>
-
-          <input
-            id="search"
-            name="search"
-            type="search"
-            maxLength={100}
-            defaultValue={filters.search || ''}
-            placeholder="Titlu, ingredient..."
-            className={inputClass}
-          />
+          <SlidersHorizontal size={22} />
 
         </div>
 
         <div>
+          <h2 className="font-bold text-ink">
+            Găsește rețeta potrivită
+          </h2>
 
-          <label htmlFor="tag" className="mb-2 block
-            text-sm font-medium text-brand">
+          <p className="text-xs text-muted">
+            Personalizează rezultatele după preferințele tale.
+          </p>
+        </div>
+
+      </div>
+
+      {/* Cautare */}
+      <div className="relative">
+
+        <label htmlFor="search" className="sr-only">
+          Caută o rețetă
+        </label>
+
+        <Search
+          size={20}
+          className="pointer-events-none absolute left-4
+            top-1/2 -translate-y-1/2 text-brand"
+        />
+
+        <input
+          id="search"
+          name="search"
+          type="search"
+          maxLength={100}
+          defaultValue={filters.search || ''}
+          placeholder="Caută după titlu, ingrediente sau etichete..."
+          className="form-input pl-12"
+        />
+
+      </div>
+
+      {/* Filtre */}
+      <div className="mt-5 grid gap-5 md:grid-cols-3">
+
+        <div>
+
+          <label htmlFor="tag" className="mb-2 flex
+            items-center gap-2 text-sm font-semibold text-ink">
+
+            <Tag size={15} className="text-brand" />
             Categorie / preferință
+
           </label>
 
           <select
             id="tag"
             name="tag"
             defaultValue={filters.tag || ''}
-            className={inputClass}
+            className="form-input"
           >
 
-            <option value="">
-              Toate etichetele
-            </option>
+            <option value="">Toate etichetele</option>
 
             {filters.tag && !tags.includes(filters.tag) && (
               <option value={filters.tag}>
@@ -89,9 +117,12 @@ function SearchFilters({
 
         <div>
 
-          <label htmlFor="maxPrepTime" className="mb-2 block
-            text-sm font-medium text-brand">
+          <label htmlFor="maxPrepTime" className="mb-2 flex
+            items-center gap-2 text-sm font-semibold text-ink">
+
+            <Clock3 size={15} className="text-brand" />
             Timp maxim (minute)
+
           </label>
 
           <input
@@ -102,23 +133,26 @@ function SearchFilters({
             max={1440}
             defaultValue={filters.maxPrepTime || ''}
             placeholder="Exemplu: 30"
-            className={inputClass}
+            className="form-input"
           />
 
         </div>
 
         <div>
 
-          <label htmlFor="sort" className="mb-2 block
-            text-sm font-medium text-brand">
+          <label htmlFor="sort" className="mb-2 flex
+            items-center gap-2 text-sm font-semibold text-ink">
+
+            <ArrowDownWideNarrow size={15} className="text-brand" />
             Sortează după
+
           </label>
 
           <select
             id="sort"
             name="sort"
             defaultValue={filters.sort || 'newest'}
-            className={inputClass}
+            className="form-input"
           >
 
             <option value="newest">Cele mai recente</option>
@@ -132,25 +166,23 @@ function SearchFilters({
 
       </div>
 
-      <div className="mt-5 flex flex-wrap gap-3">
+      <div className="mt-6 flex flex-wrap gap-3
+        border-t border-line pt-5">
 
-        <button
-          type="submit"
-          className="rounded-lg bg-brand px-6 py-3
-            text-sm font-medium text-white hover:opacity-90"
-        >
+        <button type="submit" className="btn-primary">
+          <Search size={17} />
           Aplică filtrele
         </button>
 
         <button
           type="button"
-          onClick={(event) => {
+          className="btn-secondary"
+          onClick={event => {
             event.currentTarget.form.reset()
             onReset()
           }}
-          className="rounded-lg border border-gray-300 px-6
-            py-3 text-sm text-gray-600 hover:bg-gray-50"
         >
+          <RotateCcw size={17} />
           Resetează
         </button>
 

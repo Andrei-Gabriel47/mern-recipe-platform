@@ -1,8 +1,16 @@
+
 import { Link } from 'react-router-dom'
+import {
+  Clock3,
+  Users,
+  Star,
+  ArrowUpRight,
+  UserRound,
+} from 'lucide-react'
+
 import RecipeImage from './RecipeImage'
 
 function RecipeCard({ recipe }) {
-
   const {
     _id,
     title,
@@ -11,96 +19,128 @@ function RecipeCard({ recipe }) {
     servings,
     tags = [],
     imageUrl,
-    averageRating,
-    ratingsCount,
-    author
+    averageRating = 0,
+    ratingsCount = 0,
+    author,
   } = recipe
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden
-      rounded-2xl border border-gray-200 bg-white shadow-sm
-      transition duration-200 hover:-translate-y-1 hover:shadow-lg">
+    <article className="recipe-card group flex h-full flex-col">
 
-      <Link to={`/recipes/${_id}`}>
+      {/* Imaginea retetei */}
+      <div className="relative overflow-hidden">
 
-        <RecipeImage
-          imageUrl={imageUrl}
-          title={title}
-          className="h-52"
-        />
+        <Link
+          to={`/recipes/${_id}`}
+          aria-label={`Vezi rețeta ${title}`}
+          className="block overflow-hidden"
+        >
+          <RecipeImage
+            imageUrl={imageUrl}
+            title={title}
+            className="aspect-4/3"
+          />
+        </Link>
 
-      </Link>
+        {tags.length > 0 && (
+          <span className="absolute left-4 top-4 rounded-full
+            bg-white/95 px-3 py-1.5 text-xs font-bold
+            capitalize text-brand shadow-sm">
+            {tags[0]}
+          </span>
+        )}
 
-      <div className="flex flex-1 flex-col p-5">
+        <div className="absolute bottom-4 right-4 flex
+          items-center gap-1.5 rounded-full bg-white/95
+          px-3 py-1.5 text-xs font-semibold text-ink">
+
+          <Clock3 size={14} className="text-brand" />
+          {prepTime} min
+
+        </div>
+
+      </div>
+
+      {/* Informatii despre reteta */}
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
 
         <div className="mb-3 flex flex-wrap gap-2">
 
-          {tags.slice(0, 3).map((tag, index) => (
-
+          {tags.slice(1, 3).map((tag, index) => (
             <span
               key={`${tag}-${index}`}
-              className="rounded-full bg-brand-light px-3 py-1
-                text-xs font-medium text-brand"
+              className="recipe-tag"
             >
               {tag}
             </span>
-
           ))}
 
         </div>
 
         <Link to={`/recipes/${_id}`}>
-
-          <h2 className="text-xl font-bold text-brand
-            group-hover:underline">
+          <h2 className="font-display text-2xl font-bold
+            text-ink transition-colors group-hover:text-brand">
             {title}
           </h2>
-
         </Link>
 
-        <p className="mt-2 line-clamp-2 text-sm leading-6 text-gray-600">
+        <p className="mt-3 line-clamp-2 text-sm
+          leading-relaxed text-muted">
           {description}
         </p>
 
-        <div className="mt-4 flex flex-wrap gap-4 text-sm text-gray-600">
+        <div className="mt-5 flex flex-wrap items-center
+          gap-4 text-sm text-muted">
 
-          <span>{prepTime} min</span>
-          <span>{servings} porții</span>
+          <span className="flex items-center gap-2">
+            <Users size={16} className="text-brand" />
+            {servings} porții
+          </span>
+
+          <span className="flex items-center gap-1.5">
+            <Star
+              size={16}
+              className="text-amber-500"
+              fill={ratingsCount > 0 ? 'currentColor' : 'none'}
+            />
+
+            {ratingsCount > 0
+              ? `${Number(averageRating).toFixed(1)} (${ratingsCount})`
+              : 'Fără evaluări'}
+          </span>
 
         </div>
 
-        <div className="mt-4 flex items-center gap-2 text-sm">
+        {/* Partea inferioara a cardului */}
+        <div className="mt-auto pt-6">
 
-          <span className="text-accent">★</span>
+          <div className="flex items-center justify-between
+            gap-3 border-t border-line pt-4">
 
-          {ratingsCount > 0 ? (
-            <span>
-              {averageRating.toFixed(1)} ({ratingsCount})
-            </span>
-          ) : (
-            <span className="text-gray-500">
-              Fără evaluări
-            </span>
-          )}
+            <div className="flex min-w-0 items-center gap-2">
 
-        </div>
+              <div className="flex h-8 w-8 shrink-0
+                items-center justify-center rounded-full
+                bg-brand-light text-brand">
+                <UserRound size={15} />
+              </div>
 
-        <div className="mt-auto pt-5">
+              <span className="truncate text-xs text-muted">
+                {author?.name || 'Utilizator necunoscut'}
+              </span>
 
-          <div className="mb-4 border-t border-gray-100" />
+            </div>
 
-          <p className="mb-3 text-xs text-gray-500">
-            Publicată de {author?.name || 'Utilizator necunoscut'}
-          </p>
+            <Link
+              to={`/recipes/${_id}`}
+              className="flex shrink-0 items-center gap-1
+                text-sm font-bold text-brand hover:text-brand-dark"
+            >
+              Vezi rețeta
+              <ArrowUpRight size={17} />
+            </Link>
 
-          <Link
-            to={`/recipes/${_id}`}
-            className="block rounded-lg bg-brand px-4 py-3
-              text-center text-sm font-medium text-white
-              transition hover:opacity-90"
-          >
-            Vezi rețeta
-          </Link>
+          </div>
 
         </div>
 

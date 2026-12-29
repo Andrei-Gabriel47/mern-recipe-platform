@@ -1,5 +1,13 @@
+
 import { useCallback } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
+
+import {
+  Compass,
+  ChevronRight,
+  LayoutGrid,
+  RefreshCw,
+} from 'lucide-react'
 
 import RecipeGrid from '../components/RecipeGrid'
 import SearchFilters from '../components/SearchFilters'
@@ -7,7 +15,7 @@ import StatusMessage from '../components/StatusMessage'
 
 import {
   getRecipes,
-  getTags
+  getTags,
 } from '../services/recipeApi'
 
 import { useApi } from '../hooks/useApi'
@@ -17,11 +25,9 @@ function RecipesPage() {
   const [searchParams, setSearchParams] = useSearchParams()
 
   const query = searchParams.toString()
-
   const filters = Object.fromEntries(searchParams.entries())
 
-  // Incarca retetele in functie de parametrii URL
-  const loadRecipes = useCallback((signal) => {
+  const loadRecipes = useCallback(signal => {
 
     const params = Object.fromEntries(
       new URLSearchParams(query)
@@ -35,27 +41,24 @@ function RecipesPage() {
     data,
     loading,
     error,
-    retry
+    retry,
   } = useApi(loadRecipes)
 
-  // Incarca etichetele disponibile
   const {
     data: tagsData,
     loading: tagsLoading,
     error: tagsError,
-    retry: retryTags
+    retry: retryTags,
   } = useApi(getTags)
 
-  const applyFilters = (values) => {
+  const applyFilters = values => {
 
     const params = new URLSearchParams()
 
     Object.entries(values).forEach(([key, value]) => {
-
       if (value) {
         params.set(key, value)
       }
-
     })
 
     setSearchParams(params)
@@ -66,20 +69,68 @@ function RecipesPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
+    <div className="page-container animate-fade-in
+      pb-16 pt-8 sm:pt-12">
 
-      <h1 className="text-4xl font-bold text-brand">
-        Explorează rețete
-      </h1>
+      {/* Breadcrumb */}
+      <nav aria-label="Fir de navigare"
+        className="mb-6 flex items-center gap-2
+          text-xs font-medium text-muted">
 
-      <p className="mb-8 mt-3 text-gray-600">
-        Găsește rețeta potrivită după ingrediente,
-        preferințe sau timpul disponibil.
-      </p>
+        <Link to="/" className="hover:text-brand">
+          Acasă
+        </Link>
 
+        <ChevronRight size={14} />
+
+        <span className="text-brand">
+          Explorează rețete
+        </span>
+
+      </nav>
+
+      {/* Titlul catalogului */}
+      <section className="hero-panel mb-8 flex
+        flex-wrap items-center justify-between gap-6
+        rounded-[28px] p-7 sm:p-10">
+
+        <div>
+
+          <span className="section-label">
+            Descoperă gusturi noi
+          </span>
+
+          <h1 className="mt-3 font-display text-4xl
+            font-bold text-ink sm:text-5xl">
+
+            Explorează rețete
+
+          </h1>
+
+          <p className="mt-4 max-w-xl text-sm
+            leading-relaxed text-muted sm:text-base">
+
+            De la idei rapide pentru micul dejun până
+            la preparate speciale pentru întreaga familie.
+
+          </p>
+
+        </div>
+
+        <div className="hidden h-24 w-24 items-center
+          justify-center rounded-3xl bg-white/80
+          text-brand sm:flex">
+
+          <Compass size={48} strokeWidth={1.4} />
+
+        </div>
+
+      </section>
+
+      {/* Filtre */}
       {tagsLoading ? (
 
-        <p role="status" className="mb-6 text-sm text-gray-500">
+        <p role="status" className="mb-6 text-sm text-muted">
           Se încarcă filtrele...
         </p>
 
@@ -88,21 +139,21 @@ function RecipesPage() {
         <>
 
           {tagsError && (
-
-            <div className="mb-4 rounded-lg bg-red-50 p-4
-              text-sm text-red-700">
+            <div className="mb-4 flex flex-wrap items-center
+              gap-3 rounded-xl bg-red-50 p-4 text-sm
+              text-red-700">
 
               Etichetele nu au putut fi încărcate.
 
               <button
                 onClick={retryTags}
-                className="ml-3 font-medium underline"
+                className="flex items-center gap-2 font-semibold"
               >
-                Încearcă din nou
+                <RefreshCw size={15} />
+                Reîncearcă
               </button>
 
             </div>
-
           )}
 
           <SearchFilters
@@ -117,6 +168,7 @@ function RecipesPage() {
 
       )}
 
+      {/* Rezultate */}
       {loading || error ? (
 
         <StatusMessage
@@ -129,13 +181,28 @@ function RecipesPage() {
 
         <>
 
-          <p className="mb-5 text-sm text-gray-600">
+          <div className="mb-6 flex flex-wrap items-center
+            justify-between gap-3">
 
-            {data.total === 1
-              ? '1 rețetă găsită'
-              : `${data.total} rețete găsite`}
+            <div className="flex items-center gap-3">
 
-          </p>
+              <LayoutGrid size={20} className="text-brand" />
+
+              <h2 className="font-semibold text-ink">
+                {data.total === 1
+                  ? '1 rețetă găsită'
+                  : `${data.total} rețete găsite`}
+              </h2>
+
+            </div>
+
+            {filters.search && (
+              <span className="recipe-tag">
+                Căutare: {filters.search}
+              </span>
+            )}
+
+          </div>
 
           <RecipeGrid recipes={data.recipes} />
 

@@ -1,47 +1,369 @@
+
 @import "tailwindcss";
 
 @theme {
-  --color-brand: #244735;
-  --color-brand-light: #e7efe5;
-  --color-cream: #faf8f3;
-  --color-accent: #d97745;
+  /* Culorile principale RecipeHub */
+  --color-brand: #c65332;
+  --color-brand-dark: #a63e23;
+  --color-brand-light: #f9e9df;
+  --color-cream: #fcf9f5;
+  --color-accent: #e76f3d;
+
+  /* Culori secundare */
+  --color-peach: #f4e4d7;
+  --color-surface: #ffffff;
+  --color-ink: #292421;
+  --color-muted: #776b64;
+  --color-line: #eae2da;
+
+  /* Culori functionale */
+  --color-success: #39805c;
+  --color-danger: #dc4545;
+  --color-warning: #d99a32;
+
+  /* Fonturi */
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+
+  /* Umbre */
+  --shadow-soft: 0 4px 20px rgba(41, 36, 33, 0.06);
+  --shadow-card: 0 8px 30px rgba(41, 36, 33, 0.08);
+  --shadow-hover: 0 16px 40px rgba(41, 36, 33, 0.12);
 }
 
 :root {
-  font-family: Arial, Helvetica, sans-serif;
-  color: #242424;
-  background-color: #faf8f3;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: #292421;
+  background-color: #fcf9f5;
+
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  line-height: 1.6;
 }
 
-button {
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button:not(:disabled) {
   cursor: pointer;
 }
 
 button:disabled {
   cursor: not-allowed;
+  opacity: 0.6;
 }
 
-a,
-button,
-input,
-select {
-  -webkit-tap-highlight-color: transparent;
+a {
+  text-decoration: none;
 }
 
-:focus-visible {
-  outline: 2px solid #244735;
-  outline-offset: 3px;
+img {
+  display: block;
+  max-width: 100%;
 }
 
 ::selection {
-  background: #e7efe5;
-  color: #244735;
+  background: #f4e4d7;
+  color: #a63e23;
+}
+
+:focus-visible {
+  outline: 3px solid #e76f3d;
+  outline-offset: 4px;
+}
+
+/* Container general */
+
+.page-container {
+  width: min(1280px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+/* Butoane reutilizabile */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: #c65332;
+  color: #ffffff;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #a63e23;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(198, 83, 50, 0.2);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border: 1px solid #eae2da;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #292421;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #f9e9df;
+  border-color: #c65332;
+  color: #a63e23;
+}
+
+/* Titluri reutilizabile */
+
+.section-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 700;
+  color: #292421;
+}
+
+.section-label {
+  display: inline-block;
+  color: #c65332;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Campuri de formular */
+
+.form-input {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1px solid #eae2da;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #292421;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #c65332;
+  box-shadow: 0 0 0 4px rgba(198, 83, 50, 0.09);
+}
+
+/* Animatii */
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in-up 0.45s ease both;
+}
+
+/* Responsive */
+
+@media (max-width: 640px) {
+  .page-container {
+    width: calc(100% - 32px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* =====================================
+   RecipeHub - Componente UI
+   ===================================== */
+
+.hero-panel {
+  background:
+    radial-gradient(
+      ellipse at 10% 10%,
+      #f8e6d9 0%,
+      transparent 55%
+    ),
+    linear-gradient(135deg, #fffaf5, #f8eee5);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5vw, 4.8rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+.hero-image {
+  aspect-ratio: 5 / 4;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 24px;
+}
+
+.recipe-card {
+  background: white;
+  border: 1px solid #eae2da;
+  border-radius: 22px;
+  overflow: hidden;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.recipe-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+.recipe-card img {
+  transition: transform 0.5s ease;
+}
+
+.recipe-card:hover img {
+  transform: scale(1.05);
+}
+
+.category-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px 12px;
+  border: 1px solid #eae2da;
+  border-radius: 20px;
+  background: white;
+  transition: all 0.25s ease;
+}
+
+.category-card:hover {
+  border-color: #c65332;
+  background: #fff6f0;
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-soft);
+}
+
+.category-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  color: #c65332;
+  background: #f9e9df;
+}
+
+.content-panel {
+  background: white;
+  border: 1px solid #eae2da;
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: var(--shadow-soft);
+}
+
+.recipe-tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 6px 12px;
+  background: #f9e9df;
+  color: #a63e23;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #c65332;
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition: color 0.2s ease;
+}
+
+.text-link:hover {
+  color: #a63e23;
+}
+
+@media (max-width: 640px) {
+  .content-panel {
+    padding: 20px;
+    border-radius: 18px;
+  }
+
+  .hero-image {
+    border-radius: 18px;
+  }
+
+  .category-card {
+    padding: 18px 8px;
+  }
+
+  .category-icon {
+    width: 48px;
+    height: 48px;
+  }
 }
