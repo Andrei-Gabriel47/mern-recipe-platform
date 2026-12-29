@@ -1,24 +1,51 @@
+import { Routes, Route } from 'react-router-dom'
+
+import Navbar from './components/Navbar'
+import Footer from './components/Footer'
+
+import HomePage from './pages/HomePage'
+import RecipesPage from './pages/RecipesPage'
+import RecipeDetailsPage from './pages/RecipeDetailsPage'
+import NotFoundPage from './pages/NotFoundPage'
+
 function App() {
+
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center bg-green-50 p-6">
+    <div className="flex min-h-screen flex-col bg-cream">
 
-      <h1 className="text-5xl font-bold text-green-700">
-        RecipeHub
-      </h1>
+      <Navbar />
 
-      <p className="mt-4 text-xl text-gray-600 text-center">
-        Platformă de rețete culinare
-      </p>
+      <main className="flex-1">
 
-      <p className="mt-2 text-sm text-gray-500 text-center">
-        Proiectul 10 - Dezvoltarea Sistemelor Web
-      </p>
+        <Routes>
 
-      <div className="mt-6 rounded-lg bg-green-600 px-6 py-3 text-white">
-        Aplicația a fost inițializată cu succes!
-      </div>
+          <Route
+            path="/"
+            element={<HomePage />}
+          />
 
-    </main>
+          <Route
+            path="/recipes"
+            element={<RecipesPage />}
+          />
+
+          <Route
+            path="/recipes/:id"
+            element={<RecipeDetailsPage />}
+          />
+
+          <Route
+            path="*"
+            element={<NotFoundPage />}
+          />
+
+        </Routes>
+
+      </main>
+
+      <Footer />
+
+    </div>
   )
 }
 
