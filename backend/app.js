@@ -5,6 +5,10 @@ const compression = require('compression');
 const morgan = require('morgan');
 const mongoose = require('mongoose');
 
+// Rutele aplicatiei
+const recipeRoutes = require('./routes/recipes');
+
+// Middleware pentru erori
 const notFound = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
 
@@ -36,15 +40,23 @@ if (process.env.NODE_ENV !== 'test') {
 
 // Informatii despre API
 app.get('/api', (req, res) => {
+
   res.json({
     success: true,
     message: 'RecipeHub API',
-    version: '1.0.0'
+    version: '1.0.0',
+    endpoints: {
+      recipes: '/api/recipes',
+      recipeDetails: '/api/recipes/:id',
+      tags: '/api/recipes/tags',
+      health: '/api/health'
+    }
   });
 });
 
 // Verificarea starii serverului si a bazei de date
 app.get('/api/health', (req, res) => {
+
   const isConnected = mongoose.connection.readyState === 1;
 
   res.status(isConnected ? 200 : 503).json({
@@ -52,10 +64,15 @@ app.get('/api/health', (req, res) => {
     message: isConnected
       ? 'Serverul functioneaza corect.'
       : 'Baza de date nu este disponibila.',
-    database: isConnected ? 'connected' : 'disconnected',
+    database: isConnected
+      ? 'connected'
+      : 'disconnected',
     timestamp: new Date().toISOString()
   });
 });
+
+// Rutele pentru retete
+app.use('/api/recipes', recipeRoutes);
 
 // Tratarea rutelor inexistente
 app.use(notFound);
