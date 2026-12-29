@@ -96,6 +96,11 @@ function Navbar() {
               Explorează rețete
             </NavLink>
 
+            {isAuthenticated && (
+  <NavLink to="/my-recipes" className={navClass}>
+    Rețetele mele
+  </NavLink>
+)}
           </nav>
 
           {/* Cont Desktop */}
@@ -215,7 +220,13 @@ function Navbar() {
                       Contul meu
                     </span>
                   </NavLink>
-
+                  <NavLink
+                    to="/my-recipes"
+                    onClick={closeMenu}
+                    className={navClass}
+                  >
+                    Rețetele mele
+                  </NavLink>
                   <button
                     onClick={handleLogout}
                     className="flex items-center gap-2

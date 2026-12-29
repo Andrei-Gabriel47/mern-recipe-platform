@@ -1,5 +1,13 @@
 const express = require('express');
 const mongoose = require('mongoose');
+const requireAuth = require('../middleware/authMiddleware');
+
+const {
+  getMyRecipes,
+  createRecipe,
+  updateRecipe,
+  deleteRecipe
+} = require('../services/recipeWriteService');
 
 const {
   getRecipes,
@@ -63,6 +71,21 @@ router.get('/tags', async (req, res, next) => {
   }
 });
 
+// GET /api/recipes/mine
+router.get('/mine', requireAuth, async (req, res, next) => {
+  try {
+    const recipes = await getMyRecipes(req.user._id);
+
+    res.status(200).json({
+      success: true,
+      recipes,
+      total: recipes.length
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
 /**
  * GET /api/recipes/:id
  * Returneaza detaliile unei retete.
@@ -96,6 +119,60 @@ router.get('/:id', async (req, res, next) => {
       recipe
     });
 
+  } catch (error) {
+    next(error);
+  }
+});
+
+// POST /api/recipes
+router.post('/', requireAuth, async (req, res, next) => {
+  try {
+    const recipe = await createRecipe(
+      req.body,
+      req.user._id
+    );
+
+    res.status(201).json({
+      success: true,
+      message: 'Rețeta a fost creată cu succes.',
+      recipe
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// PUT /api/recipes/:id
+router.put('/:id', requireAuth, async (req, res, next) => {
+  try {
+    const recipe = await updateRecipe(
+      req.params.id,
+      req.body,
+      req.user._id
+    );
+
+    res.status(200).json({
+      success: true,
+      message: 'Rețeta a fost actualizată cu succes.',
+      recipe
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// DELETE /api/recipes/:id
+router.delete('/:id', requireAuth, async (req, res, next) => {
+  try {
+    await deleteRecipe(
+      req.params.id,
+      req.user._id
+    );
+
+    res.status(200).json({
+      success: true,
+      message: 'Rețeta a fost ștearsă cu succes.'
+    });
   } catch (error) {
     next(error);
   }

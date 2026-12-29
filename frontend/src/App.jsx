@@ -10,6 +10,8 @@ import NotFoundPage from './pages/NotFoundPage'
 import AuthPage from './pages/AuthPage';
 import AccountPage from './pages/AccountPage';
 import ProtectedRoute from './components/ProtectedRoute';
+import MyRecipesPage from './pages/MyRecipesPage';
+import RecipeEditorPage from './pages/RecipeEditorPage';
 
 function App() {
 
@@ -20,47 +22,69 @@ function App() {
 
       <main className="flex-1">
 
-        <Routes>
+<Routes>
 
-          <Route
-            path="/"
-            element={<HomePage />}
-          />
+  <Route path="/" element={<HomePage />} />
 
-          <Route
-            path="/recipes"
-            element={<RecipesPage />}
-          />
+  <Route
+    path="/recipes"
+    element={<RecipesPage />}
+  />
 
-          <Route
-            path="/recipes/:id"
-            element={<RecipeDetailsPage />}
-          />
+  <Route
+    path="/recipes/new"
+    element={
+      <ProtectedRoute>
+        <RecipeEditorPage mode="create" />
+      </ProtectedRoute>
+    }
+  />
 
-          <Route
-            path="*"
-            element={<NotFoundPage />}
-          />
+  <Route
+    path="/recipes/:id/edit"
+    element={
+      <ProtectedRoute>
+        <RecipeEditorPage mode="edit" />
+      </ProtectedRoute>
+    }
+  />
 
-          <Route
-            path="/login"
-            element={<AuthPage key="login" mode="login" />}
-          />
+  <Route
+    path="/recipes/:id"
+    element={<RecipeDetailsPage />}
+  />
 
-          <Route
-            path="/register"
-            element={<AuthPage key="register" mode="register" />}
-          />
+  <Route
+    path="/login"
+    element={<AuthPage key="login" mode="login" />}
+  />
 
-          <Route
-            path="/account"
-            element={
-              <ProtectedRoute>
-                <AccountPage />
-              </ProtectedRoute>
-            }
-          />
-        </Routes>
+  <Route
+    path="/register"
+    element={<AuthPage key="register" mode="register" />}
+  />
+
+  <Route
+    path="/account"
+    element={
+      <ProtectedRoute>
+        <AccountPage />
+      </ProtectedRoute>
+    }
+  />
+
+  <Route
+    path="/my-recipes"
+    element={
+      <ProtectedRoute>
+        <MyRecipesPage />
+      </ProtectedRoute>
+    }
+  />
+
+  <Route path="*" element={<NotFoundPage />} />
+
+</Routes>
 
       </main>
 
