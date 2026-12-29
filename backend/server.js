@@ -1,10 +1,28 @@
 require('dotenv').config();
 
 const app = require('./app');
+const connectDB = require('./config/db');
 
-const PORT = process.env.PORT || 3000;
+const PORT = Number(process.env.PORT) || 3000;
 
-app.listen(PORT, () => {
-  console.log('RecipeHub API v1');
-  console.log(`Serverul ruleaza pe http://localhost:${PORT}`);
-});
+/**
+ * Conecteaza baza de date si porneste serverul Express.
+ */
+const startServer = async () => {
+  try {
+    await connectDB();
+
+    app.listen(PORT, () => {
+      console.log('\nRecipeHub API v1');
+      console.log(`Server: http://localhost:${PORT}`);
+      console.log(`API: http://localhost:${PORT}/api`);
+      console.log(`Health: http://localhost:${PORT}/api/health`);
+    });
+
+  } catch (error) {
+    console.error('Eroare la pornirea serverului:', error.message);
+    process.exit(1);
+  }
+};
+
+startServer();

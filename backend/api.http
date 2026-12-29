@@ -1,0 +1,10 @@
+@baseUrl = http://localhost:3000/api
+
+### Informatii despre API
+GET {{baseUrl}}
+
+### Verificare server si baza de date
+GET {{baseUrl}}/health
+
+### Verificare ruta inexistenta
+GET {{baseUrl}}/nonexistent
