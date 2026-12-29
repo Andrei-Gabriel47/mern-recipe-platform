@@ -1,0 +1,23 @@
+# Dependente
+node_modules/
+
+# Variabile de mediu
+.env
+.env.local
+.env.*.local
+
+# Build-uri si rapoarte
+dist/
+build/
+coverage/
+
+# Fisiere temporare si jurnale
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# Fisiere de sistem
+.DS_Store
+Thumbs.db
+.idea/
