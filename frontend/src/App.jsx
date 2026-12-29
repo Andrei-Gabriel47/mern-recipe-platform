@@ -7,6 +7,9 @@ import HomePage from './pages/HomePage'
 import RecipesPage from './pages/RecipesPage'
 import RecipeDetailsPage from './pages/RecipeDetailsPage'
 import NotFoundPage from './pages/NotFoundPage'
+import AuthPage from './pages/AuthPage';
+import AccountPage from './pages/AccountPage';
+import ProtectedRoute from './components/ProtectedRoute';
 
 function App() {
 
@@ -39,6 +42,24 @@ function App() {
             element={<NotFoundPage />}
           />
 
+          <Route
+            path="/login"
+            element={<AuthPage key="login" mode="login" />}
+          />
+
+          <Route
+            path="/register"
+            element={<AuthPage key="register" mode="register" />}
+          />
+
+          <Route
+            path="/account"
+            element={
+              <ProtectedRoute>
+                <AccountPage />
+              </ProtectedRoute>
+            }
+          />
         </Routes>
 
       </main>

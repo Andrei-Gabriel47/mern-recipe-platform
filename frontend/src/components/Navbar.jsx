@@ -1,111 +1,259 @@
+import { useState } from 'react';
 
-import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import {
+  Link,
+  NavLink,
+  useNavigate
+} from 'react-router-dom';
+
 import {
   ChefHat,
-  Compass,
-  Home,
   Menu,
   X,
-} from 'lucide-react'
+  UserRound,
+  LogOut
+} from 'lucide-react';
+
+import useAuth from '../hooks/useAuth';
 
 function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  const links = [
-    { to: '/', label: 'Acasă', icon: Home },
-    {
-      to: '/recipes',
-      label: 'Explorează rețete',
-      icon: Compass,
-    },
-  ]
+  const {
+    user,
+    loading,
+    isAuthenticated,
+    logout
+  } = useAuth();
 
-  const navClass = ({ isActive }) =>
-    `flex items-center gap-2 rounded-xl px-4 py-3
-    text-sm font-semibold transition-colors ${
-      isActive
-        ? 'bg-brand-light text-brand-dark'
-        : 'text-muted hover:bg-cream hover:text-brand'
-    }`
+  const navigate = useNavigate();
+
+  function closeMenu() {
+    setMenuOpen(false);
+  }
+
+  function handleLogout() {
+    logout();
+    closeMenu();
+
+    navigate('/', { replace: true });
+  }
+
+  function navClass({ isActive }) {
+    return `rounded-xl px-4 py-2 text-sm font-semibold
+            transition-colors ${
+              isActive
+                ? 'bg-brand-light text-brand'
+                : 'text-muted hover:bg-cream hover:text-brand'
+            }`;
+  }
 
   return (
     <header className="sticky top-0 z-50 border-b
-      border-line bg-white/95 backdrop-blur-md">
+                       border-line bg-surface/95
+                       backdrop-blur-md">
 
-      <div className="page-container flex h-20
-        items-center justify-between">
+      <div className="page-container">
 
-        <Link
-          to="/"
-          className="flex items-center gap-3"
-          onClick={() => setMenuOpen(false)}
-        >
-          <div className="flex h-11 w-11 items-center
-            justify-center rounded-2xl bg-brand text-white">
-            <ChefHat size={25} strokeWidth={1.8} />
+        <div className="flex h-20 items-center
+                        justify-between gap-5">
+
+          {/* Logo */}
+          <Link
+            to="/"
+            onClick={closeMenu}
+            className="flex shrink-0 items-center gap-3"
+          >
+
+            <div className="grid h-11 w-11
+                            place-items-center rounded-2xl
+                            bg-brand text-white">
+
+              <ChefHat size={26} />
+
+            </div>
+
+            <span className="font-display text-2xl
+                             font-bold text-ink">
+
+              Recipe<span className="text-brand">Hub</span>
+
+            </span>
+
+          </Link>
+
+          {/* Navigare Desktop */}
+          <nav
+            aria-label="Navigare principală"
+            className="hidden items-center gap-2 lg:flex"
+          >
+
+            <NavLink to="/" end className={navClass}>
+              Acasă
+            </NavLink>
+
+            <NavLink to="/recipes" className={navClass}>
+              Explorează rețete
+            </NavLink>
+
+          </nav>
+
+          {/* Cont Desktop */}
+          <div className="hidden items-center gap-3 lg:flex">
+
+            {!loading && (
+              isAuthenticated ? (
+                <>
+                  <Link
+                    to="/account"
+                    className="flex items-center gap-2
+                               rounded-xl bg-brand-light
+                               px-4 py-3 text-sm
+                               font-semibold text-brand
+                               hover:opacity-80"
+                  >
+
+                    <UserRound size={18} />
+
+                    {user.name.split(' ')[0]}
+
+                  </Link>
+
+                  <button
+                    onClick={handleLogout}
+                    className="flex items-center gap-2
+                               rounded-xl px-3 py-2
+                               text-sm font-medium
+                               text-muted transition
+                               hover:text-brand"
+                  >
+
+                    <LogOut size={18} />
+                    Ieșire
+
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link
+                    to="/login"
+                    className="btn-secondary text-sm"
+                  >
+                    Autentificare
+                  </Link>
+
+                  <Link
+                    to="/register"
+                    className="btn-primary text-sm"
+                  >
+                    Creează cont
+                  </Link>
+                </>
+              )
+            )}
+
           </div>
 
-          <span className="text-2xl font-extrabold
-            tracking-tight text-ink">
-            Recipe<span className="text-brand">Hub.</span>
-          </span>
-        </Link>
+          {/* Buton meniu mobil */}
+          <button
+            type="button"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={
+              menuOpen ? 'Închide meniul' : 'Deschide meniul'
+            }
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            className="grid h-11 w-11 place-items-center
+                       rounded-xl border border-line
+                       text-ink lg:hidden"
+          >
 
-        <nav className="hidden items-center gap-2 md:flex"
-          aria-label="Navigare principală">
+            {menuOpen ? <X size={25} /> : <Menu size={25} />}
 
-          {links.map(({ to, label, icon: Icon }) => (
+          </button>
+
+        </div>
+
+        {/* Navigare mobilă */}
+        {menuOpen && (
+          <nav
+            id="mobile-menu"
+            aria-label="Navigare mobilă"
+            className="flex flex-col gap-2 border-t
+                       border-line py-4 lg:hidden"
+          >
+
             <NavLink
-              key={to}
-              to={to}
-              end={to === '/'}
+              to="/"
+              end
+              onClick={closeMenu}
               className={navClass}
             >
-              <Icon size={17} />
-              {label}
+              Acasă
             </NavLink>
-          ))}
 
-        </nav>
+            <NavLink
+              to="/recipes"
+              onClick={closeMenu}
+              className={navClass}
+            >
+              Explorează rețete
+            </NavLink>
 
-        <button
-          type="button"
-          className="rounded-xl p-3 text-ink
-            hover:bg-brand-light md:hidden"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label={menuOpen ? 'Închide meniul' : 'Deschide meniul'}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-navigation"
-        >
-          {menuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+            <div className="my-2 border-t border-line" />
+
+            {!loading && (
+              isAuthenticated ? (
+                <>
+                  <NavLink
+                    to="/account"
+                    onClick={closeMenu}
+                    className={navClass}
+                  >
+                    <span className="flex items-center gap-2">
+                      <UserRound size={18} />
+                      Contul meu
+                    </span>
+                  </NavLink>
+
+                  <button
+                    onClick={handleLogout}
+                    className="flex items-center gap-2
+                               rounded-xl px-4 py-3
+                               text-left text-sm font-semibold
+                               text-red-600 hover:bg-red-50"
+                  >
+                    <LogOut size={18} />
+                    Deconectare
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link
+                    to="/login"
+                    onClick={closeMenu}
+                    className="btn-secondary text-center"
+                  >
+                    Autentificare
+                  </Link>
+
+                  <Link
+                    to="/register"
+                    onClick={closeMenu}
+                    className="btn-primary text-center"
+                  >
+                    Creează cont
+                  </Link>
+                </>
+              )
+            )}
+
+          </nav>
+        )}
 
       </div>
-
-      {menuOpen && (
-        <nav
-          id="mobile-navigation"
-          className="page-container space-y-2 pb-4 md:hidden"
-          aria-label="Navigare mobilă"
-        >
-          {links.map(({ to, label, icon: Icon }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={to === '/'}
-              className={navClass}
-              onClick={() => setMenuOpen(false)}
-            >
-              <Icon size={18} />
-              {label}
-            </NavLink>
-          ))}
-        </nav>
-      )}
-
     </header>
-  )
+  );
 }
 
-export default Navbar
+export default Navbar;
