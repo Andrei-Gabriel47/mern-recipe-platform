@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import useFavorites from '../hooks/useFavorites';
 
 import {
   Link,
@@ -27,6 +28,7 @@ import {
 
 function MyRecipesPage() {
   const location = useLocation();
+  const { forgetRecipe } = useFavorites();
 
   const [recipes, setRecipes] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -83,6 +85,7 @@ function MyRecipesPage() {
 
     try {
       await deleteRecipe(id);
+      forgetRecipe(id);
 
       setRecipes((previous) =>
         previous.filter((recipe) => recipe._id !== id)

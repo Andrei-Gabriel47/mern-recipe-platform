@@ -1,4 +1,7 @@
+
 import { Link, useNavigate } from 'react-router-dom';
+
+import useFavorites from '../hooks/useFavorites';
 
 import {
   UserRound,
@@ -10,14 +13,22 @@ import {
   ChefHat,
   BookOpen,
   Plus,
+  Heart
 } from 'lucide-react';
 
 import useAuth from '../hooks/useAuth';
 
 function AccountPage() {
+
   const { user, logout } = useAuth();
 
   const navigate = useNavigate();
+
+  const {
+    totalFavorites,
+    loading: favoritesLoading,
+    loadError: favoritesLoadError
+  } = useFavorites();
 
   const initials = user.name
     .trim()
@@ -224,56 +235,112 @@ function AccountPage() {
 
         </div>
 
-{/* Gestionare rețete personale */}
-<div className="content-panel mt-8 p-6 sm:p-8">
+        {/* Gestionare rețete personale */}
+        <div className="content-panel mt-8 p-6 sm:p-8">
 
-  <div className="flex flex-col gap-5
-                  sm:flex-row sm:items-center
-                  sm:justify-between">
+          <div className="flex flex-col gap-5
+                          sm:flex-row sm:items-center
+                          sm:justify-between">
 
-    <div className="flex items-center gap-4">
+            <div className="flex items-center gap-4">
 
-      <div className="grid h-14 w-14 shrink-0
-                      place-items-center rounded-2xl
-                      bg-brand-light text-brand">
-        <BookOpen size={27} />
-      </div>
+              <div className="grid h-14 w-14 shrink-0
+                              place-items-center rounded-2xl
+                              bg-brand-light text-brand">
+                <BookOpen size={27} />
+              </div>
 
-      <div>
-        <h2 className="font-display text-2xl
-                       font-semibold text-ink">
-          Rețetele mele
-        </h2>
+              <div>
+                <h2 className="font-display text-2xl
+                               font-semibold text-ink">
+                  Rețetele mele
+                </h2>
 
-        <p className="mt-1 text-sm text-muted">
-          Gestionează propriile creații culinare.
-        </p>
-      </div>
+                <p className="mt-1 text-sm text-muted">
+                  Gestionează propriile creații culinare.
+                </p>
+              </div>
 
-    </div>
+            </div>
 
-    <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-3">
 
-      <Link
-        to="/my-recipes"
-        className="btn-secondary"
-      >
-        Vezi rețetele
-      </Link>
+              <Link
+                to="/my-recipes"
+                className="btn-secondary"
+              >
+                Vezi rețetele
+              </Link>
 
-      <Link
-        to="/recipes/new"
-        className="btn-primary inline-flex items-center gap-2"
-      >
-        <Plus size={19} />
-        Rețetă nouă
-      </Link>
+              <Link
+                to="/recipes/new"
+                className="btn-primary inline-flex items-center gap-2"
+              >
+                <Plus size={19} />
+                Rețetă nouă
+              </Link>
 
-    </div>
+            </div>
 
-  </div>
+          </div>
 
-</div>
+        </div>
+
+        {/* Rețetele favorite */}
+        <div className="content-panel mt-8 p-6 sm:p-8">
+
+          <div className="flex flex-col gap-5
+                          sm:flex-row sm:items-center
+                          sm:justify-between">
+
+            <div className="flex items-center gap-4">
+
+              <div className="grid h-14 w-14 shrink-0
+                              place-items-center rounded-2xl
+                              bg-brand-light text-brand">
+
+                <Heart size={27} />
+
+              </div>
+
+              <div>
+
+                <h2 className="font-display text-2xl
+                               font-semibold text-ink">
+                  Rețetele favorite
+                </h2>
+
+                <p className="mt-1 text-sm text-muted">
+
+                  {favoritesLoading
+                    ? 'Se încarcă favoritele...'
+                    : favoritesLoadError
+                      ? 'Favoritele nu sunt disponibile momentan.'
+                      : totalFavorites === 1
+                        ? 'Ai o rețetă salvată în colecția ta.'
+                        : `Ai ${totalFavorites} rețete salvate în colecția ta.`}
+
+                </p>
+
+              </div>
+
+            </div>
+
+            <Link
+              to="/favorites"
+              className="btn-primary inline-flex items-center
+                         justify-center gap-2"
+            >
+
+              <Heart size={19} />
+
+              Vezi favoritele
+
+            </Link>
+
+          </div>
+
+        </div>
 
         {/* Explorare rețete */}
         <div className="mt-8 flex flex-col gap-5

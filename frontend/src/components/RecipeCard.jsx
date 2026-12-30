@@ -9,6 +9,7 @@ import {
 } from 'lucide-react'
 
 import RecipeImage from './RecipeImage'
+import FavoriteButton from './FavoriteButton';
 
 function RecipeCard({ recipe }) {
   const {
@@ -41,6 +42,11 @@ function RecipeCard({ recipe }) {
             className="aspect-4/3"
           />
         </Link>
+
+        <div className="absolute right-3 top-3 z-10">
+          <FavoriteButton recipe={recipe} />
+        </div>
+
 
         {tags.length > 0 && (
           <span className="absolute left-4 top-4 rounded-full

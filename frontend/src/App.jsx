@@ -12,6 +12,7 @@ import AccountPage from './pages/AccountPage';
 import ProtectedRoute from './components/ProtectedRoute';
 import MyRecipesPage from './pages/MyRecipesPage';
 import RecipeEditorPage from './pages/RecipeEditorPage';
+import FavoritesPage from './pages/FavoritesPage';
 
 function App() {
 
@@ -72,7 +73,14 @@ function App() {
       </ProtectedRoute>
     }
   />
-
+  <Route
+    path="/favorites"
+    element={
+      <ProtectedRoute>
+        <FavoritesPage />
+      </ProtectedRoute>
+    }
+  />
   <Route
     path="/my-recipes"
     element={

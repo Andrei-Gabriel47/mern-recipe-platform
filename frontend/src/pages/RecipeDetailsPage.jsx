@@ -1,7 +1,7 @@
 
 import { useCallback, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-
+import FavoriteButton from '../components/FavoriteButton';
 import {
   ArrowLeft,
   Clock3,
@@ -325,7 +325,14 @@ function RecipeDetailsPage() {
                 {recipe.author?.name || 'Utilizator necunoscut'}
               </p>
             </div>
+            <div className="mt-5">
 
+              <FavoriteButton
+                recipe={recipe}
+                showLabel
+              />
+
+            </div>
           </div>
 
           {/* Informatii */}

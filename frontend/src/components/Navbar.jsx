@@ -11,10 +11,12 @@ import {
   Menu,
   X,
   UserRound,
-  LogOut
+  LogOut,
+  Heart
 } from 'lucide-react';
 
 import useAuth from '../hooks/useAuth';
+import useFavorites from '../hooks/useFavorites';
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -25,6 +27,12 @@ function Navbar() {
     isAuthenticated,
     logout
   } = useAuth();
+
+  const {
+  totalFavorites,
+  loading: favoritesLoading,
+  loadError: favoritesLoadError
+} = useFavorites();
 
   const navigate = useNavigate();
 
@@ -100,6 +108,41 @@ function Navbar() {
   <NavLink to="/my-recipes" className={navClass}>
     Rețetele mele
   </NavLink>
+  
+)}
+
+{isAuthenticated && (
+
+  <NavLink
+    to="/favorites"
+    className={navClass}
+  >
+
+    <span className="flex items-center gap-2">
+
+      <Heart size={18} />
+
+      Favorite
+
+      {!favoritesLoading &&
+        !favoritesLoadError &&
+        totalFavorites > 0 && (
+
+          <span className="grid min-h-5 min-w-5
+                           place-items-center rounded-full
+                           bg-brand px-1.5 text-xs
+                           font-bold text-white">
+
+            {totalFavorites}
+
+          </span>
+
+        )}
+
+    </span>
+
+  </NavLink>
+
 )}
           </nav>
 
@@ -227,6 +270,35 @@ function Navbar() {
                   >
                     Rețetele mele
                   </NavLink>
+                  <NavLink
+  to="/favorites"
+  onClick={closeMenu}
+  className={navClass}
+>
+
+  <span className="flex items-center gap-2">
+
+    <Heart size={18} />
+
+    Rețetele favorite
+
+    {!favoritesLoading &&
+      !favoritesLoadError &&
+      totalFavorites > 0 && (
+
+        <span className="rounded-full bg-brand
+                         px-2 py-0.5 text-xs
+                         font-bold text-white">
+
+          {totalFavorites}
+
+        </span>
+
+      )}
+
+  </span>
+
+</NavLink>
                   <button
                     onClick={handleLogout}
                     className="flex items-center gap-2

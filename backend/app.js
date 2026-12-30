@@ -8,6 +8,7 @@ const mongoose = require('mongoose');
 // Rutele aplicatiei
 const recipeRoutes = require('./routes/recipes');
 const authRoutes = require('./routes/auth');
+const favoriteRoutes = require('./routes/favorites');
 
 // Middleware pentru erori
 const notFound = require('./middleware/notFound');
@@ -75,6 +76,7 @@ app.get('/api/health', (req, res) => {
 // Rutele
 app.use('/api/recipes', recipeRoutes);
 app.use('/api/auth', authRoutes);
+app.use('/api/favorites', favoriteRoutes);
 
 // Tratarea rutelor inexistente
 app.use(notFound);
