@@ -5,6 +5,11 @@ const Favorite = require('../models/Favorite');
 
 const validateRecipe = require('../utils/recipeValidation');
 
+const {
+  uploadImage,
+  deleteImageSafely
+} = require('./imageService');
+
 function createError(message, statusCode) {
   const error = new Error(message);
 
@@ -16,6 +21,7 @@ function createError(message, statusCode) {
 
 // Verifică existența rețetei și drepturile de autor.
 async function findOwnedRecipe(recipeId, userId) {
+
   if (!mongoose.isObjectIdOrHexString(recipeId)) {
     throw createError('ID-ul rețetei este invalid.', 400);
   }
@@ -36,8 +42,34 @@ async function findOwnedRecipe(recipeId, userId) {
   return recipe;
 }
 
+// Verifică opțiunile de gestionare a imaginii.
+function validateImageAction(data, file) {
+
+  if (
+    data.removeImage !== undefined &&
+    typeof data.removeImage !== 'boolean'
+  ) {
+    throw createError(
+      'Opțiunea de eliminare a imaginii este invalidă.',
+      400
+    );
+  }
+
+  const removeImage = data.removeImage === true;
+
+  if (file && removeImage) {
+    throw createError(
+      'Nu poți înlocui și elimina imaginea simultan.',
+      400
+    );
+  }
+
+  return removeImage;
+}
+
 // Returnează rețetele utilizatorului autentificat.
 async function getMyRecipes(userId) {
+
   return Recipe.find({
     author: userId
   })
@@ -48,40 +80,120 @@ async function getMyRecipes(userId) {
     .lean();
 }
 
-// Creează o rețetă.
-async function createRecipe(data, userId) {
+// Creează o rețetă nouă.
+async function createRecipe(data, userId, file) {
+
   const validatedData = validateRecipe(data);
 
-  const recipe = await Recipe.create({
-    ...validatedData,
-    author: userId
-  });
+  const removeImage = validateImageAction(data, file);
 
-  return recipe;
+  if (removeImage) {
+    throw createError(
+      'O rețetă nouă nu are o imagine de eliminat.',
+      400
+    );
+  }
+
+  let imageData = {
+    imageUrl: '',
+    imagePublicId: ''
+  };
+
+  if (file) {
+    imageData = await uploadImage(file);
+  }
+
+  try {
+
+    return await Recipe.create({
+      ...validatedData,
+      ...imageData,
+      author: userId
+    });
+
+  } catch (error) {
+
+    // Elimină imaginea nouă dacă salvarea în MongoDB eșuează.
+    await deleteImageSafely(imageData.imagePublicId);
+
+    throw error;
+  }
 }
 
 // Actualizează o rețetă existentă.
-async function updateRecipe(recipeId, data, userId) {
+async function updateRecipe(recipeId, data, userId, file) {
+
   const recipe = await findOwnedRecipe(recipeId, userId);
 
   const validatedData = validateRecipe(data);
 
+  const removeImage = validateImageAction(data, file);
+
+  const oldImagePublicId = recipe.imagePublicId;
+
+  let newImageData = null;
+
+  if (file) {
+    newImageData = await uploadImage(file);
+  }
+
   recipe.set(validatedData);
 
-  await recipe.save();
+  // Înlocuirea imaginii existente.
+  if (newImageData) {
+
+    recipe.imageUrl = newImageData.imageUrl;
+    recipe.imagePublicId = newImageData.imagePublicId;
+
+  } else if (removeImage) {
+
+    // Eliminarea imaginii existente.
+    recipe.imageUrl = '';
+    recipe.imagePublicId = '';
+  }
+
+  try {
+
+    await recipe.save();
+
+  } catch (error) {
+
+    // Dacă MongoDB eșuează, imaginea veche rămâne validă.
+    if (newImageData) {
+      await deleteImageSafely(newImageData.imagePublicId);
+    }
+
+    throw error;
+  }
+
+  // Ștergem imaginea veche doar după salvarea cu succes.
+  if (newImageData || removeImage) {
+    await deleteImageSafely(oldImagePublicId);
+  }
 
   return recipe;
 }
 
-// Șterge o rețetă și referințele către aceasta din favorite.
+// Șterge rețeta, favoritele asociate și imaginea.
 async function deleteRecipe(recipeId, userId) {
+
   const recipe = await findOwnedRecipe(recipeId, userId);
+
+  const imagePublicId = recipe.imagePublicId;
 
   await recipe.deleteOne();
 
-  await Favorite.deleteMany({
-    recipe: recipe._id
-  });
+  try {
+
+    await Favorite.deleteMany({
+      recipe: recipe._id
+    });
+
+  } finally {
+
+    await deleteImageSafely(imagePublicId);
+
+  }
 }
 
 module.exports = {

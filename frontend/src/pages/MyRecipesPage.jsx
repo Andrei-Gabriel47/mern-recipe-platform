@@ -328,12 +328,29 @@ function MyRecipesPage() {
 
                       <div className="flex min-w-0 items-center gap-4">
 
-                        <div className="grid h-20 w-20 shrink-0
-                                        place-items-center
-                                        rounded-2xl bg-brand-light
-                                        text-brand">
-                          <ChefHat size={32} />
-                        </div>
+                        <div className="relative grid h-20 w-20 shrink-0
+                place-items-center overflow-hidden
+                rounded-2xl bg-brand-light
+                text-brand">
+
+                <ChefHat size={32} />
+
+                {recipe.imageUrl && (
+
+                  <img
+                    key={recipe.imageUrl}
+                    src={recipe.imageUrl}
+                    alt={recipe.title}
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover"
+                    onError={(event) => {
+                      event.currentTarget.style.display = 'none';
+                    }}
+                  />
+
+                )}
+
+              </div>
 
                         <div className="min-w-0">
 

@@ -1,5 +1,28 @@
 import api from './api'
 
+function buildRecipeRequest(data, imageSelection = {}) {
+
+  const { file, removeImage = false } = imageSelection;
+
+  const payload = {
+    ...data,
+    removeImage
+  };
+
+  // Dacă nu avem un fișier, continuăm să utilizăm JSON.
+  if (!file) {
+    return payload;
+  }
+
+  // Dacă avem o imagine, utilizăm multipart/form-data.
+  const formData = new FormData();
+
+  formData.append('recipe', JSON.stringify(payload));
+  formData.append('image', file);
+
+  return formData;
+}
+
 // Obtine lista retetelor
 export const getRecipes = async (filters = {}, signal) => {
 
@@ -40,15 +63,25 @@ export async function getMyRecipes(signal) {
 }
 
 // Creează o rețetă nouă.
-export async function createRecipe(data) {
-  const response = await api.post('/recipes', data);
+export async function createRecipe(data, imageSelection) {
+
+  const body = buildRecipeRequest(data, imageSelection);
+
+  const response = await api.post('/recipes', body, {
+    timeout: 90000
+  });
 
   return response.data;
 }
 
 // Actualizează o rețetă.
-export async function updateRecipe(id, data) {
-  const response = await api.put(`/recipes/${id}`, data);
+export async function updateRecipe(id, data, imageSelection) {
+
+  const body = buildRecipeRequest(data, imageSelection);
+
+  const response = await api.put(`/recipes/${id}`, body, {
+    timeout: 90000
+  });
 
   return response.data;
 }

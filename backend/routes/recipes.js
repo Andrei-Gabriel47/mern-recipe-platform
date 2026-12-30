@@ -1,6 +1,8 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const requireAuth = require('../middleware/authMiddleware');
+const uploadRecipeImage = require('../middleware/uploadMiddleware');
+const readRecipePayload = require('../utils/recipePayload');
 
 const {
   getMyRecipes,
@@ -125,41 +127,63 @@ router.get('/:id', async (req, res, next) => {
 });
 
 // POST /api/recipes
-router.post('/', requireAuth, async (req, res, next) => {
-  try {
-    const recipe = await createRecipe(
-      req.body,
-      req.user._id
-    );
+router.post(
+  '/',
+  requireAuth,
+  uploadRecipeImage,
 
-    res.status(201).json({
-      success: true,
-      message: 'Rețeta a fost creată cu succes.',
-      recipe
-    });
-  } catch (error) {
-    next(error);
+  async (req, res, next) => {
+    try {
+
+      const data = readRecipePayload(req);
+
+      const recipe = await createRecipe(
+        data,
+        req.user._id,
+        req.file
+      );
+
+      res.status(201).json({
+        success: true,
+        message: 'Rețeta a fost creată cu succes.',
+        recipe
+      });
+
+    } catch (error) {
+      next(error);
+    }
   }
-});
+);
 
 // PUT /api/recipes/:id
-router.put('/:id', requireAuth, async (req, res, next) => {
-  try {
-    const recipe = await updateRecipe(
-      req.params.id,
-      req.body,
-      req.user._id
-    );
+router.put(
+  '/:id',
+  requireAuth,
+  uploadRecipeImage,
 
-    res.status(200).json({
-      success: true,
-      message: 'Rețeta a fost actualizată cu succes.',
-      recipe
-    });
-  } catch (error) {
-    next(error);
+  async (req, res, next) => {
+    try {
+
+      const data = readRecipePayload(req);
+
+      const recipe = await updateRecipe(
+        req.params.id,
+        data,
+        req.user._id,
+        req.file
+      );
+
+      res.status(200).json({
+        success: true,
+        message: 'Rețeta a fost actualizată cu succes.',
+        recipe
+      });
+
+    } catch (error) {
+      next(error);
+    }
   }
-});
+);
 
 // DELETE /api/recipes/:id
 router.delete('/:id', requireAuth, async (req, res, next) => {

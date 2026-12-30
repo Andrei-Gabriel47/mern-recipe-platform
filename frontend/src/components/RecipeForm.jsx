@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import RecipeImageField from './RecipeImageField';
 
 import {
   BookOpen,
@@ -44,6 +45,11 @@ function RecipeForm({
   const [form, setForm] = useState(
     () => getInitialForm(initialRecipe)
   );
+
+  const [imageSelection, setImageSelection] = useState({
+  file: null,
+  removeImage: false
+});
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -211,8 +217,8 @@ function RecipeForm({
     setSubmitting(true);
 
     try {
-      await onSubmit(data);
-    } catch (err) {
+      await onSubmit(data, imageSelection);  
+      } catch (err) {
       setError(
         err.response?.data?.message ||
         'Rețeta nu a putut fi salvată. Încearcă din nou.'
@@ -342,7 +348,11 @@ function RecipeForm({
             </div>
           </div>
         </section>
-
+          <RecipeImageField
+  currentImage={initialRecipe?.imageUrl || ''}
+  selection={imageSelection}
+  onChange={setImageSelection}
+/>
         {/* Ingrediente */}
         <section className="content-panel p-6 sm:p-8">
 

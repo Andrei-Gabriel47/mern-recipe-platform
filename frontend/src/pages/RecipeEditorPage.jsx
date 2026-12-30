@@ -73,17 +73,17 @@ function EditorLayout({ title, description, editing, children }) {
 function CreateRecipePage() {
   const navigate = useNavigate();
 
-  async function handleCreate(data) {
-    await createRecipe(data);
+  async function handleCreate(data, imageSelection) {
 
-    navigate('/my-recipes', {
-      replace: true,
-      state: {
-        message: 'Rețeta a fost publicată cu succes!'
-      }
-    });
-  }
+  await createRecipe(data, imageSelection);
 
+  navigate('/my-recipes', {
+    replace: true,
+    state: {
+      message: 'Rețeta a fost publicată cu succes!'
+    }
+  });
+}
   return (
     <EditorLayout
       title="Creează o rețetă"
@@ -135,16 +135,17 @@ function EditRecipePage({ id }) {
     return () => controller.abort();
   }, [id]);
 
-  async function handleUpdate(data) {
-    await updateRecipe(id, data);
+  async function handleUpdate(data, imageSelection) {
 
-    navigate('/my-recipes', {
-      replace: true,
-      state: {
-        message: 'Rețeta a fost actualizată cu succes!'
-      }
-    });
-  }
+  await updateRecipe(id, data, imageSelection);
+
+  navigate('/my-recipes', {
+    replace: true,
+    state: {
+      message: 'Rețeta a fost actualizată cu succes!'
+    }
+  });
+}
 
   const authorId =
     typeof recipe?.author === 'object'
