@@ -153,4 +153,4 @@ const recipeSchema = new mongoose.Schema({
 recipeSchema.index({ createdAt: -1 });
 recipeSchema.index({ author: 1 });
 
-module.exports = mongoose.model('Recipe', recipeSchema);
+module.exports = mongoose.models.Recipe || mongoose.model('Recipe', recipeSchema);
