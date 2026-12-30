@@ -100,12 +100,12 @@ function FavoriteButton({
            : 'border-line bg-surface text-ink hover:text-brand'
        }`
     : `inline-flex items-center justify-center gap-2
-       rounded-full border border-line bg-white
+       rounded-full border border-line bg-surface
        px-3 py-2 text-sm font-semibold shadow-sm
        transition hover:scale-105 ${
          saved
            ? 'text-brand'
-           : 'text-[#786f65] hover:text-brand'
+           : 'text-muted hover:text-brand'
        }`;
 
   return (

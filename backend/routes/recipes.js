@@ -1,5 +1,6 @@
 const express = require('express');
 const mongoose = require('mongoose');
+
 const requireAuth = require('../middleware/authMiddleware');
 const uploadRecipeImage = require('../middleware/uploadMiddleware');
 const readRecipePayload = require('../utils/recipePayload');
@@ -10,6 +11,17 @@ const {
   updateRecipe,
   deleteRecipe
 } = require('../services/recipeWriteService');
+
+const {
+  getReviews,
+  saveReview,
+  removeReview
+} = require('../services/reviewService');
+
+const {
+  readCatalogOptions,
+  applyCatalogOptions
+} = require('../utils/catalogOptions');
 
 const {
   getRecipes,
@@ -25,25 +37,44 @@ const router = express.Router();
 
 /**
  * GET /api/recipes
- * Returneaza lista retetelor.
+ * Returneaza lista retetelor cu filtrare,
+ * cautare, sortare si paginare.
  */
 router.get('/', async (req, res, next) => {
 
   try {
 
-    const options = validateRecipeQuery(req.query);
+    // Citim optiunile noi pentru filtrare si paginare.
+    const catalogOptions = readCatalogOptions(req.query);
 
+    // Separam parametrii noi de filtrele existente.
+    const originalQuery = { ...req.query };
+
+    delete originalQuery.diet;
+    delete originalQuery.page;
+    delete originalQuery.limit;
+
+    // Validam filtrele existente.
+    const options = validateRecipeQuery(originalQuery);
+
+    // Obtinem retetele filtrate si sortate.
     const recipes = await getRecipes(options);
+
+    // Aplicam filtrarea alimentara si paginarea.
+    const catalog = applyCatalogOptions(
+      recipes,
+      catalogOptions
+    );
 
     res.status(200).json({
       success: true,
-      recipes,
-      total: recipes.length,
+      ...catalog,
       filters: {
         search: options.search || null,
         tag: options.tag || null,
         maxPrepTime: options.maxPrepTime,
-        sort: options.sort
+        sort: options.sort,
+        diet: catalogOptions.diet || null
       }
     });
 
@@ -73,9 +104,14 @@ router.get('/tags', async (req, res, next) => {
   }
 });
 
-// GET /api/recipes/mine
+/**
+ * GET /api/recipes/mine
+ * Returneaza retetele utilizatorului autentificat.
+ */
 router.get('/mine', requireAuth, async (req, res, next) => {
+
   try {
+
     const recipes = await getMyRecipes(req.user._id);
 
     res.status(200).json({
@@ -83,6 +119,7 @@ router.get('/mine', requireAuth, async (req, res, next) => {
       recipes,
       total: recipes.length
     });
+
   } catch (error) {
     next(error);
   }
@@ -126,13 +163,17 @@ router.get('/:id', async (req, res, next) => {
   }
 });
 
-// POST /api/recipes
+/**
+ * POST /api/recipes
+ * Creeaza o reteta noua, cu imagine optionala.
+ */
 router.post(
   '/',
   requireAuth,
   uploadRecipeImage,
 
   async (req, res, next) => {
+
     try {
 
       const data = readRecipePayload(req);
@@ -155,13 +196,17 @@ router.post(
   }
 );
 
-// PUT /api/recipes/:id
+/**
+ * PUT /api/recipes/:id
+ * Actualizeaza o reteta existenta.
+ */
 router.put(
   '/:id',
   requireAuth,
   uploadRecipeImage,
 
   async (req, res, next) => {
+
     try {
 
       const data = readRecipePayload(req);
@@ -185,21 +230,111 @@ router.put(
   }
 );
 
-// DELETE /api/recipes/:id
-router.delete('/:id', requireAuth, async (req, res, next) => {
+/**
+ * DELETE /api/recipes/:id
+ * Sterge o reteta existenta.
+ */
+router.delete(
+  '/:id',
+  requireAuth,
+
+  async (req, res, next) => {
+
+    try {
+
+      await deleteRecipe(
+        req.params.id,
+        req.user._id
+      );
+
+      res.status(200).json({
+        success: true,
+        message: 'Rețeta a fost ștearsă cu succes.'
+      });
+
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
+/**
+ * GET /api/recipes/:id/reviews
+ * Returneaza evaluarile si recenziile unei retete.
+ */
+router.get('/:id/reviews', async (req, res, next) => {
+
   try {
-    await deleteRecipe(
-      req.params.id,
-      req.user._id
-    );
+
+    const result = await getReviews(req.params.id);
 
     res.status(200).json({
       success: true,
-      message: 'Rețeta a fost ștearsă cu succes.'
+      ...result
     });
+
   } catch (error) {
     next(error);
   }
 });
+
+/**
+ * PUT /api/recipes/:id/reviews
+ * Creeaza sau actualizeaza evaluarea utilizatorului.
+ */
+router.put(
+  '/:id/reviews',
+  requireAuth,
+
+  async (req, res, next) => {
+
+    try {
+
+      const result = await saveReview(
+        req.params.id,
+        req.user._id,
+        req.body
+      );
+
+      res.status(result.created ? 201 : 200).json({
+        success: true,
+        message: 'Evaluarea a fost salvată.',
+        ...result
+      });
+
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
+/**
+ * DELETE /api/recipes/:id/reviews
+ * Sterge evaluarea utilizatorului autentificat.
+ */
+router.delete(
+  '/:id/reviews',
+  requireAuth,
+
+  async (req, res, next) => {
+
+    try {
+
+      const result = await removeReview(
+        req.params.id,
+        req.user._id
+      );
+
+      res.status(200).json({
+        success: true,
+        message: 'Evaluarea a fost eliminată.',
+        ...result
+      });
+
+    } catch (error) {
+      next(error);
+    }
+  }
+);
 
 module.exports = router;

@@ -13,6 +13,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 import MyRecipesPage from './pages/MyRecipesPage';
 import RecipeEditorPage from './pages/RecipeEditorPage';
 import FavoritesPage from './pages/FavoritesPage';
+import ShoppingListPage from './pages/ShoppingListPage';
 
 function App() {
 
@@ -49,6 +50,15 @@ function App() {
       </ProtectedRoute>
     }
   />
+
+<Route
+  path="/shopping-list"
+  element={
+    <ProtectedRoute>
+      <ShoppingListPage />
+    </ProtectedRoute>
+  }
+/>
 
   <Route
     path="/recipes/:id"

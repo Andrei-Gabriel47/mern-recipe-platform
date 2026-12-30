@@ -6,7 +6,8 @@ import {
   Heart,
   ArrowRight,
   AlertCircle,
-  LoaderCircle
+  LoaderCircle,
+  ShoppingBasket
 } from 'lucide-react';
 
 import RecipeCard from '../components/RecipeCard';
@@ -102,7 +103,21 @@ function FavoritesPage() {
       <div className="relative overflow-hidden
                       rounded-4xl bg-[#263d33]
                       p-8 text-white sm:p-12">
+<div className="mt-6 flex justify-end">
 
+  <Link
+    to="/shopping-list"
+    className="btn-secondary inline-flex
+               items-center justify-center gap-2"
+  >
+
+    <ShoppingBasket size={19} />
+
+    Generează lista de cumpărături
+
+  </Link>
+
+</div>
         <Heart
           aria-hidden="true"
           size={240}

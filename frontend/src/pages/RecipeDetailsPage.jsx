@@ -2,6 +2,8 @@
 import { useCallback, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import FavoriteButton from '../components/FavoriteButton';
+import ReviewPanel from '../components/ReviewPanel';
+import RecipeIngredients from '../components/RecipeIngredients';
 import {
   ArrowLeft,
   Clock3,
@@ -370,10 +372,10 @@ function RecipeDetailsPage() {
       <div className="mt-12 grid items-start gap-7
         lg:grid-cols-3">
 
-        <IngredientsPanel
-          key={recipe._id}
-          ingredients={recipe.ingredients || []}
-        />
+            <RecipeIngredients
+      key={recipe._id}
+      recipe={recipe}
+    />
 
         <section className="content-panel lg:col-span-2">
 
@@ -445,6 +447,15 @@ function RecipeDetailsPage() {
             ))}
 
           </ol>
+          <div className="mt-8">
+
+          <ReviewPanel
+            key={recipe._id}
+            recipeId={recipe._id}
+            onChanged={retry}
+          />
+
+          </div>
 
           <div className="mt-8 rounded-2xl
             bg-brand-light p-6 text-center">

@@ -13,7 +13,8 @@ import {
   ChefHat,
   BookOpen,
   Plus,
-  Heart
+  Heart,
+  ShoppingBasket
 } from 'lucide-react';
 
 import useAuth from '../hooks/useAuth';
@@ -341,7 +342,54 @@ function AccountPage() {
           </div>
 
         </div>
+{/* Lista de cumpărături */}
+<div className="content-panel mt-8 p-6 sm:p-8">
 
+  <div className="flex flex-col gap-5
+                  sm:flex-row sm:items-center
+                  sm:justify-between">
+
+    <div className="flex items-center gap-4">
+
+      <div className="grid h-14 w-14 shrink-0
+                      place-items-center rounded-2xl
+                      bg-brand-light text-brand">
+
+        <ShoppingBasket size={27} />
+
+      </div>
+
+      <div>
+
+        <h2 className="font-display text-2xl
+                       font-semibold text-ink">
+          Lista de cumpărături
+        </h2>
+
+        <p className="mt-1 text-sm text-muted">
+          Generează o listă de ingrediente
+          pentru rețetele alese.
+        </p>
+
+      </div>
+
+    </div>
+
+    <Link
+      to="/shopping-list"
+      className="btn-primary inline-flex
+                 items-center justify-center gap-2"
+    >
+
+      <ShoppingBasket size={19} />
+
+      Planifică cumpărăturile
+
+    </Link>
+
+  </div>
+
+</div>
         {/* Explorare rețete */}
         <div className="mt-8 flex flex-col gap-5
                         rounded-3xl border border-line

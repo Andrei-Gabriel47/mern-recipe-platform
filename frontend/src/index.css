@@ -367,3 +367,155 @@ img {
     height: 48px;
   }
 }
+
+
+/* =========================================
+   RECIPEHUB - DARK MODE
+   ========================================= */
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-cream: #1b201d;
+  --color-surface: #272d29;
+  --color-ink: #f5eee7;
+  --color-muted: #b7bdb5;
+  --color-line: #414943;
+
+  --color-brand: #efa184;
+  --color-brand-dark: #d97756;
+  --color-brand-light: #3a322d;
+
+  --color-accent: #ecc08f;
+  --color-peach: #49382e;
+
+  --color-success: #9ac5a0;
+  --color-danger: #f2a5a5;
+  --color-warning: #efc47e;
+
+  --shadow-card: 0 8px 26px rgb(0 0 0 / 0.22);
+
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+}
+
+html[data-theme="dark"] body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+}
+
+/* Panouri și carduri */
+
+html[data-theme="dark"] .content-panel,
+html[data-theme="dark"] .recipe-card,
+html[data-theme="dark"] .category-card {
+  background-color: var(--color-surface);
+  border-color: var(--color-line);
+  color: var(--color-ink);
+}
+
+html[data-theme="dark"] .recipe-card:hover,
+html[data-theme="dark"] .category-card:hover {
+  border-color: #9a6b55;
+}
+
+/* Câmpurile formularelor */
+
+html[data-theme="dark"] .form-input {
+  background-color: #202622;
+  border-color: var(--color-line);
+  color: var(--color-ink);
+}
+
+html[data-theme="dark"] .form-input::placeholder {
+  color: #a0a9a0;
+}
+
+html[data-theme="dark"] .form-input:focus {
+  border-color: var(--color-brand);
+}
+
+/* Butoane */
+
+html[data-theme="dark"] .btn-primary {
+  background-color: #ad4427;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .btn-primary:hover {
+  background-color: #96391f;
+}
+
+html[data-theme="dark"] .btn-secondary {
+  background-color: var(--color-surface);
+  border-color: var(--color-line);
+  color: var(--color-ink);
+}
+
+html[data-theme="dark"] .btn-secondary:hover {
+  border-color: var(--color-brand);
+  color: var(--color-brand);
+}
+
+/* Etichetele rețetelor */
+
+html[data-theme="dark"] .recipe-tag {
+  background-color: #3a322d;
+  color: #f0ad92;
+}
+
+/* Elemente cu fundal alb explicit */
+
+html[data-theme="dark"] .bg-white {
+  background-color: var(--color-surface);
+}
+
+/* Mesaje de eroare */
+
+html[data-theme="dark"] .bg-red-50 {
+  background-color: #402728;
+}
+
+html[data-theme="dark"] .border-red-100,
+html[data-theme="dark"] .border-red-200 {
+  border-color: #714044;
+}
+
+html[data-theme="dark"] .text-red-600,
+html[data-theme="dark"] .text-red-700 {
+  color: #f4aaaa;
+}
+
+/* Mesaje de succes */
+
+html[data-theme="dark"] .bg-green-50 {
+  background-color: #253c2c;
+}
+
+html[data-theme="dark"] .border-green-200 {
+  border-color: #406849;
+}
+
+html[data-theme="dark"] .text-green-700 {
+  color: #a6d4ad;
+}
+
+/* Mesaje de avertizare */
+
+html[data-theme="dark"] .bg-amber-50 {
+  background-color: #403522;
+}
+
+html[data-theme="dark"] .border-amber-200 {
+  border-color: #745a30;
+}
+
+html[data-theme="dark"] .text-amber-800 {
+  color: #efd09a;
+}
+
+/* Panouri vizuale din redesign */
+
+html[data-theme="dark"] .hero-panel {
+  background: #293f34;
+}

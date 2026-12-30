@@ -17,6 +17,7 @@ import {
 
 import useAuth from '../hooks/useAuth';
 import useFavorites from '../hooks/useFavorites';
+import ThemeToggle from './ThemeToggle';
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -201,7 +202,7 @@ function Navbar() {
             )}
 
           </div>
-
+<ThemeToggle />
           {/* Buton meniu mobil */}
           <button
             type="button"
