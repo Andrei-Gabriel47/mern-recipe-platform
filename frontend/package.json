@@ -40,5 +40,8 @@
     "vite": "^8.4.5",
     "vitest": "^5.1.2"
   },
-  "description": "Frontend pentru platforma de retete RecipeHub"
+  "description": "Frontend pentru platforma de retete RecipeHub",
+  "engines": {
+    "node": "24.x"
+  }
 }
